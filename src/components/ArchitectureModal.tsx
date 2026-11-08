@@ -264,9 +264,9 @@ export const ArchitectureModal: React.FC<ArchitectureModalProps> = ({
                 </div>
                 {simulationStep === 0 && (
                   <p className="text-white/40 italic">
-                    {project.id === '01' && 'Click "Run Benchmark Probe" to test AST query parsing, SELECT-only validation, and MCP approval gate.'}
-                    {project.id === '02' && 'Click "Run Benchmark Probe" to evaluate read-only AST classification and 51.8% latency reduction.'}
-                    {project.id === '03' && 'Click "Run Benchmark Probe" to test element coordinate binding and self-contained HTML export.'}
+                    {project.id === '01' && 'Click "Run Benchmark Probe" to parse the query, validate SELECT-only AST rules, and check the MCP approval gate.'}
+                    {project.id === '02' && 'Click "Run Benchmark Probe" to classify read-only calls and measure the 51.8% latency reduction.'}
+                    {project.id === '03' && 'Click "Run Benchmark Probe" to bind element coordinates and build a self-contained HTML export.'}
                   </p>
                 )}
                 {simulationStep >= 1 && (
@@ -306,7 +306,7 @@ export const ArchitectureModal: React.FC<ArchitectureModalProps> = ({
             {/* Action Row */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-white/10">
               <span className="text-xs text-[#D7E2EA]/60 font-light">
-                Architected & Built by Mohamed Shabeeth N
+                Built by Mohamed Shabeeth N
               </span>
 
               <div className="flex items-center gap-3">
@@ -335,7 +335,7 @@ export const ArchitectureModal: React.FC<ArchitectureModalProps> = ({
                     boxShadow: '0 4px 14px rgba(225, 29, 72, 0.35)',
                   }}
                 >
-                  <span>Consult on this Architecture</span>
+                  <span>Discuss This Project</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>

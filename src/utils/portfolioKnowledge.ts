@@ -58,11 +58,11 @@ const KNOWLEDGE_BASE: KnowledgeMatch[] = [
   // 4. Background & TCS Career
   {
     keywords: ['who is', 'background', 'tcs', 'experience', 'about', 'career', 'role', 'innovator', 'award', 'fridays', 'chennai', 'mohamed', 'shabeeth'],
-    reply: `**Mohamed Shabeeth N** is an AI Engineer at **TCS Chennai** and recipient of the **TCS AI Fridays Innovator Award 2025**, specializing in production Agentic RAG and AST-governed tool calling.`,
+    reply: `**Mohamed Shabeeth N** is an AI Engineer at **TCS Chennai**. He received the **TCS AI Fridays Innovator Award 2025** and works on production Agentic RAG and AST-governed tool calling.`,
     tags: [],
     actions: [
       { label: 'View About', type: 'scroll_section', payload: 'about' },
-      { label: 'Consult', type: 'open_contact' },
+      { label: 'Contact', type: 'open_contact' },
     ],
   },
 
@@ -119,7 +119,7 @@ async function callDirectClientGemini(
       model: 'gemini-2.5-flash',
       contents: promptText,
       config: {
-        systemInstruction: `You are the AI Architecture & Portfolio Copilot for Mohamed Shabeeth N, AI Engineer at TCS Chennai specializing in Agentic RAG, AST-verified SQL tool calling (Talk2Data), and speculative execution (SpecExec, 51.8% latency reduction). Winner of TCS AI Fridays Innovator Award 2025. Contact: mohamed.shabeeth@gmail.com. Keep answers technical, concise, and articulate.`,
+        systemInstruction: `You are the AI Architecture & Portfolio Copilot for Mohamed Shabeeth N, AI Engineer at TCS Chennai. He works on Agentic RAG, AST-verified SQL tool calling (Talk2Data), and speculative execution (SpecExec, 51.8% latency reduction). He received the TCS AI Fridays Innovator Award 2025. Contact: mohamed.shabeeth@gmail.com. Keep answers technical, concise, and factual.`,
         temperature: 0.7,
       },
     });
@@ -139,8 +139,8 @@ async function callDirectClientGemini(
         tags.push('Talk2Data', 'AST Validation');
       }
       if (lowerReply.includes('contact') || lowerReply.includes('hire') || lowerReply.includes('consult')) {
-        actions.push({ label: 'Consult With Shabeeth', type: 'open_contact' });
-        tags.push('Chennai, India', 'Open for Consulting');
+        actions.push({ label: 'Contact Shabeeth', type: 'open_contact' });
+        tags.push('Chennai, India', 'Contact');
       }
 
       return {
@@ -149,7 +149,7 @@ async function callDirectClientGemini(
         actions: actions.length > 0 ? actions.slice(0, 3) : [
           { label: 'Inspect SpecExec', type: 'open_project', projectId: '02' },
           { label: 'Inspect Talk2Data', type: 'open_project', projectId: '01' },
-          { label: 'Consult With Me', type: 'open_contact' },
+          { label: 'Contact', type: 'open_contact' },
         ],
       };
     }
@@ -168,7 +168,7 @@ export async function askPortfolioAI(
     return getPortfolioResponse('');
   }
 
-  // Instant zero-latency handling for greetings and openers
+  // Instant greeting handling
   const lowerQuery = query.toLowerCase();
   const isGreeting =
     /^(hi|hello|hey|hiya|greetings|good morning|good afternoon|good evening|yo|sup|namaste|vanakkam)\b/i.test(lowerQuery) ||
@@ -180,7 +180,7 @@ export async function askPortfolioAI(
     return getPortfolioResponse(query);
   }
 
-  // 1. First attempt: call /api/chat (works locally with server.ts and on Netlify via Netlify Functions)
+  // 1. First attempt: call /api/chat (local server.ts or deployed function)
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 9000);
@@ -206,7 +206,7 @@ export async function askPortfolioAI(
           actions: Array.isArray(data.actions) && data.actions.length > 0 ? data.actions : [
             { label: 'Inspect SpecExec', type: 'open_project', projectId: '02' },
             { label: 'Inspect Talk2Data', type: 'open_project', projectId: '01' },
-            { label: 'Consult With Me', type: 'open_contact' },
+            { label: 'Contact', type: 'open_contact' },
           ],
         };
       }
@@ -215,7 +215,7 @@ export async function askPortfolioAI(
     console.warn('/api/chat request failed or timed out, trying standalone client options:', err);
   }
 
-  // 2. Second attempt: Direct client-side LLM call if VITE_GEMINI_API_KEY is configured in Netlify/client environment
+  // 2. Direct client-side LLM call if VITE_GEMINI_API_KEY is configured
   const clientApiKey = (import.meta as any).env?.VITE_GEMINI_API_KEY;
   if (clientApiKey && typeof clientApiKey === 'string' && clientApiKey.length > 5) {
     const directResult = await callDirectClientGemini(query, history, clientApiKey);
@@ -224,7 +224,7 @@ export async function askPortfolioAI(
     }
   }
 
-  // 3. Third tier: Instant, comprehensive local knowledge base fallback (guarantees 100% uptime without failure)
+  // 3. Local knowledge base fallback (keeps the chat working without external APIs)
   return getPortfolioResponse(query);
 }
 
@@ -239,35 +239,33 @@ export function getPortfolioResponse(userQuery: string): {
 
   if (isGreeting) {
     return {
-      reply: "Hello! I'm Mohamed Shabeeth's AI Architecture Copilot. How can I help you explore his work, research, or experience today?",
-      tags: ['AI Copilot', 'Portfolio Guide'],
+      reply: "Hi. I'm Mohamed Shabeeth's portfolio assistant. Ask about his projects, stack, or experience.",
+      tags: ['Portfolio Assistant'],
       actions: [
-        { label: 'Explore SpecExec (51.8% Latency Cut)', type: 'open_project', projectId: '02' },
-        { label: 'Explore Talk2Data (AST SQL Guard)', type: 'open_project', projectId: '01' },
-        { label: 'View Experience & TCS Award', type: 'scroll_section', payload: 'about' },
+        { label: 'SpecExec (51.8% latency)', type: 'open_project', projectId: '02' },
+        { label: 'Talk2Data (AST SQL guard)', type: 'open_project', projectId: '01' },
+        { label: 'Experience & award', type: 'scroll_section', payload: 'about' },
       ],
     };
   }
 
   if (!query) {
     return {
-      reply: `Welcome to Mohamed Shabeeth's AI Architecture Assistant!
-
-You can ask me detailed technical questions about:
-• **SpecExec:** 51.8% latency reduction runtime for LLM multi-step agents.
-• **Talk2Data:** Zero-trust SQL agent using AST validation & MCP approval gates.
-• **Duet Studio:** Visual review & DOM-anchored annotation workspace.
-• **Agentic RAG:** Hybrid BM25/Dense retrieval, rerankers, and Ragas evaluation.
-• **Career & Accolades:** AI Engineer at TCS Chennai & winner of the TCS AI Fridays Innovator Award 2025.`,
+      reply: `Ask about Mohamed Shabeeth's work:
+• **SpecExec:** 51.8% median latency reduction for multi-step LLM agents.
+• **Talk2Data:** SQL agent with SELECT-only AST validation and MCP approval gates.
+• **Duet:** Visual review with DOM-anchored annotations.
+• **Agentic RAG:** Hybrid retrieval, reranking, and evaluation.
+• **Career:** AI Engineer at TCS Chennai; TCS AI Fridays Innovator Award 2025.`,
       actions: [
-        { label: 'SpecExec 51.8% Latency', type: 'open_project', projectId: '02' },
-        { label: 'Talk2Data SQL Agent', type: 'open_project', projectId: '01' },
-        { label: 'Consult With Shabeeth', type: 'open_contact' },
+        { label: 'SpecExec', type: 'open_project', projectId: '02' },
+        { label: 'Talk2Data', type: 'open_project', projectId: '01' },
+        { label: 'Contact', type: 'open_contact' },
       ],
     };
   }
 
-  // Calculate highest score with multi-keyword matching
+  // Keyword match
   let bestMatch: KnowledgeMatch | null = null;
   let highestScore = 0;
 
@@ -292,22 +290,22 @@ You can ask me detailed technical questions about:
     };
   }
 
-  // Intelligent detailed fallback synthesis (never vague or 1-line)
+  // Fallback
   return {
-    reply: `Mohamed Shabeeth N is an AI Engineer at **Tata Consultancy Services (TCS)** in Chennai, specializing in production agentic AI architectures and LLM application engineering.
+    reply: `Mohamed Shabeeth N is an AI Engineer at **Tata Consultancy Services (TCS)** in Chennai. He builds agentic RAG systems and LLM application tooling.
 
-Key areas of his engineering work:
-• **SpecExec (Runtime Acceleration):** Solved multi-step LLM agent latency bottlenecks through speculative execution, achieving a verified **51.8% median latency reduction** on agent benchmark workloads.
-• **Talk2Data (Safe SQL Generation):** Developed a zero-trust natural language database system using **AST-level SELECT validation** and Model Context Protocol (MCP) approval barriers.
-• **Duet (Spatial Evaluation):** Engineered an element-level visual review studio with coordinate-anchored DOM threads and live collaborative state.
-• **Industry Honors:** Honored with the **TCS AI Fridays Innovator Award 2025** for contributions to high-performance enterprise AI systems.
+Selected work:
+• **SpecExec:** Speculative execution for read-only tool calls; **51.8% median latency reduction** on a simulated benchmark.
+• **Talk2Data:** Natural-language SQL interface with **SELECT-only AST validation** and MCP approval gates.
+• **Duet:** Visual review studio with coordinate-anchored DOM annotations and exportable HTML bundles.
+• **Award:** **TCS AI Fridays Innovator Award 2025**.
 
-Would you like to inspect one of the live architecture schematics or discuss an AI consultation?`,
-    tags: ['AI Engineer', 'TCS Innovator 2025', 'Production Agentic Systems'],
+Ask about a project, stack choice, or contact details.`,
+    tags: ['AI Engineer', 'TCS', 'Agentic Systems'],
     actions: [
-      { label: 'Inspect SpecExec System Graph', type: 'open_project', projectId: '02' },
-      { label: 'Inspect Talk2Data Architecture', type: 'open_project', projectId: '01' },
-      { label: 'Consult With Me', type: 'open_contact' },
+      { label: 'SpecExec graph', type: 'open_project', projectId: '02' },
+      { label: 'Talk2Data architecture', type: 'open_project', projectId: '01' },
+      { label: 'Contact', type: 'open_contact' },
     ],
   };
 }

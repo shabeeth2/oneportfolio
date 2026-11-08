@@ -19,14 +19,14 @@ export const MarqueeSection: React.FC<MarqueeSectionProps> = ({ onOpenProject })
     <section
       id="showreel"
       className="relative w-full bg-[#0C0C0C] pt-20 sm:pt-28 md:pt-36 pb-16 px-4 sm:px-6 md:px-10 overflow-hidden select-none font-martin text-white"
-      aria-label="Systems in Motion · Continuous Take Showreels"
+      aria-label="Systems in Motion · Project showreels"
     >
       <div className="max-w-6xl mx-auto flex flex-col items-center">
         {/* Header Kicker & Headline */}
         <div className="flex flex-col items-center text-center mb-8 sm:mb-10">
           <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#E11D48] font-semibold mb-2">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Continuous-Take Motion Showreels</span>
+            <span>Motion Showreels</span>
           </div>
           <h2
             className="font-parabole font-bold text-white text-center leading-none tracking-tight"
@@ -35,7 +35,7 @@ export const MarqueeSection: React.FC<MarqueeSectionProps> = ({ onOpenProject })
             Systems in Motion
           </h2>
           <p className="text-xs sm:text-sm text-[#D7E2EA]/60 max-w-xl mx-auto mt-3">
-            Pure deterministic motion captures illustrating complete agent execution loops.
+            Motion previews of each project’s execution flow.
           </p>
 
           {/* Interactive Project Switcher Tabs */}

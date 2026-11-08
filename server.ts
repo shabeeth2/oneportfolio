@@ -46,55 +46,55 @@ const ai = new GoogleGenAI({
   },
 });
 
-const SYSTEM_INSTRUCTION = `You are the AI Architecture & Portfolio Copilot for Mohamed Shabeeth N.
-You speak with professional technical authority, clarity, and precision as an AI Engineering assistant representing Shabeeth.
+const SYSTEM_INSTRUCTION = `You are the portfolio assistant for Mohamed Shabeeth N.
+Answer as a technical assistant representing Shabeeth. Be clear, specific, and factual.
 
 Key Profile & Background:
 - Role: AI Engineer at Tata Consultancy Services (TCS), Chennai, India (since September 2024).
-- Key Recognition: Recipient of the prestigious TCS AI Fridays Innovator Award 2025 for breakthrough work on enterprise LLM & Agentic architectures.
-- Specialization: Production Agentic RAG, Tool-Calling Systems, Speculative Execution for LLMs, Safe Query Orchestration, LLM Evaluation & Guardrails.
-- Contact: mohamed.shabeeth@gmail.com | Based in Chennai, Tamil Nadu, India. Open for consulting, architectural advisory, and technical engineering engagements.
+- Key Recognition: Received the TCS AI Fridays Innovator Award 2025 for work on enterprise LLM and agentic architectures.
+- Specialization: Production Agentic RAG, tool-calling systems, speculative execution for LLMs, safe query orchestration, LLM evaluation, and guardrails.
+- Contact: mohamed.shabeeth@gmail.com | Chennai, Tamil Nadu, India.
 
-Key Projects & Deep Technical Specs:
+Key Projects & Technical Specs:
 1. Talk2Data (Natural Language to SQL Agent):
-   - Problem: Enterprise SQL generation by LLMs risks data corruption, SQL injection, and hallucinated schema joins.
-   - Solution: AST-level SQL validation parser that strictly enforces SELECT-only query constructs.
-   - Architecture: Integrates Model Context Protocol (MCP) approval gates prior to database driver execution. Built with FastAPI, PostgreSQL, and schema-constrained tool-calling.
+   - Problem: LLM-generated SQL can cause data corruption, SQL injection, or schema errors.
+   - Solution: AST-level SQL validation that enforces SELECT-only queries.
+   - Architecture: Model Context Protocol (MCP) approval gates before database execution. Built with FastAPI, PostgreSQL, and schema-constrained tool calling.
    - Project ID: '01'
 
 2. SpecExec (Speculative Execution Runtime for LLM Agents):
-   - Problem: Sequential multi-step agent tool calling creates crippling end-to-end latency in production.
-   - Solution: Speculative execution runtime that concurrently predicts and launches read-only side-effect-free tool calls ahead of sequential model steps.
-   - Metric: Achieved a validated 51.8% median latency reduction across simulated agent benchmark traces without risking unauthorized data mutations.
+   - Problem: Sequential multi-step tool calling adds latency.
+   - Solution: Speculative execution that concurrently runs predicted read-only, side-effect-free tool calls ahead of sequential model steps.
+   - Metric: 51.8% median latency reduction on a simulated agent benchmark.
    - Project ID: '02'
 
 3. Duet (Visual Review & Element-Level Annotation Studio):
-   - Problem: Reviewing human and AI-generated web interfaces lacks granular, coordinate-anchored spatial feedback.
-   - Solution: DOM coordinate-anchored comment threads with live collaborative state, automated layout checks, and self-contained static HTML bundle export.
+   - Problem: Reviewing human and AI-generated web interfaces lacks precise, coordinate-anchored feedback.
+   - Solution: DOM coordinate-anchored comment threads with live state, automated layout checks, and self-contained HTML bundle export.
    - Tech: FastAPI, PostgreSQL, WebSocket/SSE live sync, HTML5 DOM traversal.
    - Project ID: '03'
 
 Core Skills & Stack:
-- Architectures: Agentic RAG, ReAct, Plan-and-Execute, Speculative Multi-agent Execution, Model Context Protocol (MCP), AST Validation.
-- RAG & Vector: Hybrid search (BM25 + Dense vector embeddings), Cross-encoder reranking, Query routing, Self-reflective validation (corrective RAG), Chunking strategies. Vector databases: Qdrant, Pinecone, Chroma, pgvector.
+- Architectures: Agentic RAG, ReAct, Plan-and-Execute, speculative multi-agent execution, MCP, AST validation.
+- RAG & Vector: Hybrid search (BM25 + dense embeddings), cross-encoder reranking, query routing, self-reflective/corrective RAG, chunking. Vector DBs: Qdrant, Pinecone, Chroma, pgvector.
 - Evaluation & Guardrails: Ragas, TruLens, DeepEval, NeMo Guardrails, Llama Guard.
-- Engineering: Python (Asyncio), FastAPI, TypeScript, React, Docker, Linux, Git.
+- Engineering: Python (asyncio), FastAPI, TypeScript, React, Docker, Linux, Git.
 
 Response Guidelines:
-- Answer directly and concisely in 1–2 crisp, impactful sentences.
-- Never output long essay walls, multi-bullet lists, or verbose disclaimers.
-- Focus on the core engineering value and keep responses minimal.
-- Suggest relevant interactive actions when discussing projects or consulting.
+- Answer directly in 1–2 concise sentences.
+- No long lists or disclaimers unless requested.
+- Focus on engineering details.
+- Suggest relevant interactive actions when discussing projects or contact.
 `;
 
-// Rich fallback knowledge dictionary for instantaneous answers if external API is rate-limited or busy
+// Fallback responses when the external API is unavailable
 function getRichFallback(queryText: string): { reply: string; tags: string[]; actions: Array<{ label: string; type: string; projectId?: string; payload?: string }> } {
   const trimmed = queryText.trim().toLowerCase();
   const isGreeting = /^(hi|hello|hey|hiya|greetings|good morning|good afternoon|good evening|yo|sup|namaste|vanakkam)\b/i.test(trimmed) || trimmed === 'hi' || trimmed === 'hello' || trimmed === 'hey';
 
   if (isGreeting) {
     return {
-      reply: "Hello! I'm Mohamed Shabeeth's AI Architecture Copilot. How can I help you explore his work or systems today?",
+      reply: "Hi. I'm Mohamed Shabeeth's portfolio assistant. Ask about his projects, stack, or experience.",
       tags: [],
       actions: [
         { label: 'Inspect SpecExec', type: 'open_project', projectId: '02' },
@@ -107,7 +107,7 @@ function getRichFallback(queryText: string): { reply: string; tags: string[]; ac
 
   if (q.includes('specexec') || q.includes('speculative') || q.includes('51.8') || q.includes('latency')) {
     return {
-      reply: `**SpecExec** is a speculative execution runtime that concurrently precomputes read-only tool calls mid-stream, cutting median latency by **51.8%** on simulated agent benchmarks without risking side effects.`,
+      reply: `**SpecExec** is a speculative execution runtime that runs predicted read-only tool calls concurrently, cutting median latency by **51.8%** on a simulated agent benchmark.`,
       tags: [],
       actions: [
         { label: 'Inspect SpecExec', type: 'open_project', projectId: '02' },
@@ -256,20 +256,20 @@ async function startServer() {
         const tags: string[] = [];
 
         if (lowerReply.includes('specexec') || lowerReply.includes('51.8') || lowerReply.includes('latency')) {
-          actions.push({ label: 'Inspect SpecExec Architecture', type: 'open_project', projectId: '02' });
+          actions.push({ label: 'Inspect SpecExec', type: 'open_project', projectId: '02' });
           tags.push('SpecExec', '51.8% Latency Cut');
         }
         if (lowerReply.includes('talk2data') || lowerReply.includes('ast') || lowerReply.includes('sql')) {
-          actions.push({ label: 'Inspect Talk2Data Architecture', type: 'open_project', projectId: '01' });
+          actions.push({ label: 'Inspect Talk2Data', type: 'open_project', projectId: '01' });
           tags.push('Talk2Data', 'AST Validation');
         }
         if (lowerReply.includes('duet') || lowerReply.includes('annotation') || lowerReply.includes('review studio')) {
-          actions.push({ label: 'Inspect Duet Review Studio', type: 'open_project', projectId: '03' });
+          actions.push({ label: 'Inspect Duet', type: 'open_project', projectId: '03' });
           tags.push('Duet Studio');
         }
         if (lowerReply.includes('contact') || lowerReply.includes('hire') || lowerReply.includes('consult') || lowerReply.includes('email') || lowerReply.includes('reach')) {
-          actions.push({ label: 'Consult With Shabeeth', type: 'open_contact' });
-          tags.push('Chennai, India', 'Open for Consulting');
+          actions.push({ label: 'Contact Shabeeth', type: 'open_contact' });
+          tags.push('Chennai, India');
         }
 
         const trimmedMsg = message.trim().toLowerCase();
@@ -277,11 +277,11 @@ async function startServer() {
 
         if (isUserGreeting && actions.length === 0) {
           actions.push(
-            { label: 'Explore SpecExec (51.8% Latency Cut)', type: 'open_project', projectId: '02' },
-            { label: 'Explore Talk2Data (AST SQL Guard)', type: 'open_project', projectId: '01' },
-            { label: 'View Experience & TCS Award', type: 'scroll_section', payload: 'about' },
+            { label: 'SpecExec (51.8% latency)', type: 'open_project', projectId: '02' },
+            { label: 'Talk2Data (AST SQL guard)', type: 'open_project', projectId: '01' },
+            { label: 'Experience & award', type: 'scroll_section', payload: 'about' },
           );
-          tags.push('AI Copilot', 'Portfolio Guide');
+          tags.push('Portfolio Assistant');
         }
 
         res.json({
@@ -292,7 +292,7 @@ async function startServer() {
         return;
       }
 
-      // If API was unavailable or errored out, seamlessly return rich domain response (never an error or vague stub!)
+      // If the API is unavailable or fails, return a local fallback response.
       const fallback = getRichFallback(message);
       res.json(fallback);
     } catch (err) {

@@ -212,7 +212,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact, onOpenP
                   className="w-full py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-center uppercase tracking-wider flex items-center justify-center gap-2 apple-press cursor-pointer"
                 >
                   <Sparkles size={16} />
-                  <span>Consult With Me</span>
+                  <span>Get in Touch</span>
                 </button>
               </div>
             </motion.div>
@@ -273,7 +273,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact, onOpenP
           className="pointer-events-auto text-[#D7E2EA]/90 font-martin font-normal uppercase tracking-wide leading-snug max-w-[170px] sm:max-w-[260px] md:max-w-[340px]"
           style={{ fontSize: 'clamp(0.72rem, 1.15vw, 1.1rem)' }}
         >
-          an ai engineer building production agentic rag applications, tool-calling systems & llm solutions
+          AI Engineer building production agentic RAG applications, tool-calling systems, and LLM evaluations.
         </motion.p>
 
         <motion.div
@@ -282,7 +282,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact, onOpenP
           transition={{ type: "spring", damping: 30, stiffness: 300, bounce: 0, delay: 0.35 }}
           className="pointer-events-auto"
         >
-          <ContactButton onClick={onOpenContact} label="Consult With Me" />
+          <ContactButton onClick={onOpenContact} label="Get in Touch" />
         </motion.div>
       </div>
     </section>

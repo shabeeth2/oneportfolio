@@ -90,16 +90,16 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             {!submitted ? (
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wider text-[#E11D48] font-martin">
-                  Engineering Consultation
+                  Engineering Inquiry
                 </span>
                 <h3
                   id="contact-modal-title"
                   className="hero-heading font-parabole font-bold text-2xl sm:text-3xl mt-1 mb-2 tracking-tight"
                 >
-                  Consult With Mohamed Shabeeth N
+                  Contact Mohamed Shabeeth N
                 </h3>
                 <p className="text-sm text-[#D7E2EA]/75 mb-6 font-normal leading-relaxed">
-                  Seeking production agentic RAG architectures, MCP tool-calling workflows, or FastAPI AI backend services? Inquire below or reach out directly.
+                  Questions about agentic RAG, MCP tool-calling workflows, or FastAPI AI backend work? Send a message below.
                 </p>
 
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -133,7 +133,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
                   <div>
                     <label className="block text-xs uppercase tracking-wider text-[#D7E2EA]/60 mb-1.5 font-medium">
-                      Primary AI Engineering Focus
+                      Focus Area
                     </label>
                     <select
                       value={service}
@@ -150,13 +150,13 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
                   <div>
                     <label className="block text-xs uppercase tracking-wider text-[#D7E2EA]/60 mb-1.5 font-medium">
-                      Project Goals & Scope
+                      Project Details
                     </label>
                     <textarea
                       rows={3}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Describe your retrieval pipeline, tool integration goals, target latency, or system requirements..."
+                      placeholder="What are you building? Include the retrieval/tooling problem, constraints, and timeline if relevant."
                       className="w-full bg-[#1A1A1A] border border-[#2D2D2D] rounded-xl px-4 py-3 text-sm text-[#D7E2EA] placeholder-white/20 focus:outline-none focus:border-[#E11D48] transition-colors resize-none"
                     />
                   </div>
@@ -175,7 +175,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                       }}
                     >
                       <Send className="w-4 h-4" />
-                      <span>Send Inquiry</span>
+                      <span>Send Message</span>
                     </button>
 
                     <button
@@ -204,11 +204,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                   <Check className="w-8 h-8" />
                 </div>
                 <h3 className="hero-heading font-black uppercase text-2xl sm:text-3xl tracking-tight mb-2">
-                  Message Dispatched!
+                  Message Sent
                 </h3>
                 <p className="text-sm text-[#D7E2EA]/80 max-w-md mb-6 font-light">
-                  Thank you, <span className="font-semibold text-white">{name}</span>. Your inquiry regarding{' '}
-                  <span className="font-semibold text-white">{service}</span> has been queued. Mohamed Shabeeth N will review your brief promptly.
+                  Thanks, <span className="font-semibold text-white">{name}</span>. Your message about{' '}
+                  <span className="font-semibold text-white">{service}</span> was recorded. Mohamed Shabeeth N will review it.
                 </p>
 
                 <div className="flex gap-4">

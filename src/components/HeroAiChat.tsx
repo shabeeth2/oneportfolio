@@ -108,11 +108,11 @@ export const HeroAiChat: React.FC<HeroAiChatProps> = ({ onOpenContact, onOpenPro
       const fallbackMsg: ChatMessage = {
         id: `a-${Date.now()}`,
         sender: 'assistant',
-        text: "I encountered a brief connection issue. Mohamed Shabeeth is an AI Engineer at TCS specializing in Agentic RAG, AST-verified SQL tool-calling (Talk2Data), and Speculative Execution (SpecExec, 51.8% latency reduction). Feel free to inspect his projects or connect for consulting.",
+        text: "Connection issue. Mohamed Shabeeth is an AI Engineer at TCS working on Agentic RAG, AST-verified SQL tool calling (Talk2Data), and speculative execution (SpecExec, 51.8% median latency reduction).",
         actions: [
           { label: 'Inspect SpecExec', type: 'open_project', projectId: '02' },
           { label: 'Inspect Talk2Data', type: 'open_project', projectId: '01' },
-          { label: 'Consult With Me', type: 'open_contact' },
+          { label: 'Contact', type: 'open_contact' },
         ],
         timestamp: Date.now(),
       };

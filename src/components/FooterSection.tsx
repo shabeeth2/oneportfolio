@@ -23,7 +23,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenContact }) =
             AI Engineer (GenAI / LLM applications) · Chennai, India
           </span>
           <p className="text-xs text-[#D7E2EA]/70 mt-3 max-w-sm font-martin font-normal leading-relaxed">
-            Building production agentic RAG applications, MCP tool-calling workflows, and resilient backend AI microservices.
+            Production agentic RAG, MCP tool-calling workflows, and backend AI microservices.
           </p>
         </div>
 
