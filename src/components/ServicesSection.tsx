@@ -33,7 +33,7 @@ const SERVICES_DATA: ServiceItem[] = [
     id: '04',
     name: 'Backend APIs & Data Layer',
     description:
-      'Building robust, high-concurrency microservices with Python, FastAPI, PostgreSQL, Redis, and Java/Spring Boot for reliable and low-latency system integration.',
+      'Building high-concurrency microservices with Python, FastAPI, PostgreSQL, Redis, and Java/Spring Boot for reliable, low-latency system integration.',
   },
   {
     id: '05',

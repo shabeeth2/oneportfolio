@@ -45,7 +45,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => 
   }, []);
 
   const bioText =
-    "With 2+ years of engineering experience and working as an AI Engineer at TCS since Sep 2024, i build production agentic RAG applications focused on retrieval, prompt architecture, guardrails, and automated evaluation. Graduated with a B.Tech in AI & Data Science (CGPA 8.4) and recognized with the TCS AI Fridays Innovator Award 2025, i actively contribute to open-source projects including txtai, attrs, and Apprise. Let's build reliable AI systems together!";
+    "I have 2+ years of engineering experience and work as an AI Engineer at TCS (since Sep 2024). I build production agentic RAG applications focused on retrieval, prompt architecture, guardrails, and automated evaluation. I graduated with a B.Tech in AI & Data Science (CGPA 8.4) and received the TCS AI Fridays Innovator Award 2025. I contribute to open-source projects including txtai, attrs, and Apprise.";
 
   return (
     <section
