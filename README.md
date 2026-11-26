@@ -1,20 +1,13 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Mohamed Shabeeth N - Portfolio
 
-# Run and deploy your AI Studio app
+Personal portfolio site of Mohamed Shabeeth N, AI Engineer (GenAI/LLM applications, agentic RAG, tool-calling systems), built with Google AI Studio and deployed on Netlify.
 
-This contains everything you need to run your app locally.
+Sections: profile, selected projects (Talk2Data, SpecExec, Duet) with interactive showreels, tech stack, and contact.
 
-View your app in AI Studio: https://ai.studio/apps/329f03c6-4db0-4c81-bd34-1e3a8ee292d7
+## Run locally
 
-## Run Locally
+Prerequisites: Node.js
 
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+1. Install dependencies: `npm install`
+2. Set `GEMINI_API_KEY` in `.env.local`
+3. Start the dev server: `npm run dev`
